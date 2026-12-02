@@ -1,0 +1,16 @@
+name: README numbers
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Recompute the README's results from the archive
+        run: python3 tasks/legacy-parity/tools/check_readme.py
